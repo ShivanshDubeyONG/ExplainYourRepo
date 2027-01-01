@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Explain Your Repo</title>
+  </head>
+  <body>
+    <h1>Explain Your Repo</h1>
+    <p>Explain a GitHub project out loud for 45 seconds without saying its 5 banned words.</p>
+
+    <form id="lookup">
+      <label for="target">GitHub username or repo link</label>
+      <div class="row">
+        <input id="target" autocomplete="off" autocapitalize="none" spellcheck="false" required />
+        <button id="find">Find</button>
+      </div>
+    </form>
+    <p id="status" role="status"></p>
+
+    <section id="picker" hidden>
+      <h2 id="picker-title"></h2>
+      <label for="filter">Filter repos</label>
+      <input id="filter" autocomplete="off" spellcheck="false" />
+      <p id="picker-note"></p>
+      <ul id="repos"></ul>
+    </section>
+
+    <section id="repo" hidden>
+      <button id="back" hidden>Back to the list</button>
+      <h2><a id="repo-link" target="_blank" rel="noopener noreferrer"></a></h2>
+      <p id="repo-description"></p>
+      <h3>Don't say these words</h3>
+      <ol id="words"></ol>
+      <p id="words-note"></p>
+    </section>
+    <script type="module" src="/src/ui/main.ts"></script>
+  </body>
+</html>

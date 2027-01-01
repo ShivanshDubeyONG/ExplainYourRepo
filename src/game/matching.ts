@@ -1,28 +1,5 @@
 import type { Word } from "../speech/engine";
-
-export const BUZZWORDS: Record<string, string[]> = {
-  scalable: ["scale", "scales", "scaled", "scaling", "scalable", "scalably", "scalability"],
-  seamless: ["seamless", "seamlessly", "seamlessness"],
-  robust: ["robust", "robustly", "robustness"],
-  leverage: ["leverage", "leverages", "leveraged", "leveraging"],
-  innovative: [
-    "innovate",
-    "innovates",
-    "innovated",
-    "innovating",
-    "innovative",
-    "innovatively",
-    "innovation",
-    "innovations",
-    "innovator",
-    "innovators",
-  ],
-  intuitive: ["intuitive", "intuitively", "intuitiveness"],
-  efficient: ["efficient", "efficiently", "efficiency", "efficiencies"],
-  lightweight: ["lightweight"],
-  streamline: ["streamline", "streamlines", "streamlined", "streamlining"],
-  comprehensive: ["comprehensive", "comprehensively", "comprehensiveness"],
-};
+import { BUZZWORDS, TECH_WORDS } from "./vocabulary";
 
 export interface Hit {
   banned: string;
@@ -37,10 +14,15 @@ interface Token {
   index: number;
 }
 
+export function variantsOf(word: string): string[] {
+  const base = compact(word);
+  return [...new Set([base, ...(BUZZWORDS[word] ?? [...inflect(base), ...(TECH_WORDS[word] ?? [])])])];
+}
+
 export function findBanned(words: Word[], banned: string[]): Hit[] {
   const lookup = new Map<string, string>();
   for (const word of banned) {
-    for (const variant of BUZZWORDS[word] ?? [word]) lookup.set(variant, word);
+    for (const variant of variantsOf(word)) lookup.set(variant, word);
   }
 
   const tokens = words.flatMap(toTokens);
@@ -65,11 +47,25 @@ export function findBanned(words: Word[], banned: string[]): Hit[] {
   return hits;
 }
 
-function toTokens(word: Word, index: number): Token[] {
-  return word.text
+export function compact(text: string): string {
+  return text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");
+}
+
+export function splitWords(text: string): string[] {
+  return text
     .toLowerCase()
+    .replace(/\b(?:\p{L}\.){2,}/gu, (initials) => initials.replaceAll(".", ""))
     .split(/[^\p{L}\p{N}']+/u)
     .map((part) => part.replace(/'s$/, "").replaceAll("'", ""))
-    .filter(Boolean)
-    .map((text) => ({ text, index }));
+    .filter(Boolean);
+}
+
+function toTokens(word: Word, index: number): Token[] {
+  return splitWords(word.text).map((text) => ({ text, index }));
+}
+
+function inflect(word: string): string[] {
+  const stem = word.replace(/e$/, "");
+  const forms = [`${word}s`, `${word}es`, `${stem}ed`, `${stem}ing`];
+  return word.endsWith("y") ? [...forms, `${word.slice(0, -1)}ies`, `${word.slice(0, -1)}ied`] : forms;
 }

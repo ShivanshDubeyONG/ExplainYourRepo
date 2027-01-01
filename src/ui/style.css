@@ -1,0 +1,44 @@
+body {
+  max-width: 40rem;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  font: 1rem/1.5 system-ui, sans-serif;
+  color: #1a1a1a;
+  background: #fff;
+}
+
+button,
+input {
+  font: inherit;
+  padding: 0.5rem 0.75rem;
+}
+
+input {
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+#repos {
+  list-style: none;
+  padding: 0;
+}
+
+#repos button {
+  width: 100%;
+  margin-bottom: 0.5rem;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+#repos span {
+  display: block;
+}
+
+#words strong {
+  font-size: 1.25rem;
+}
