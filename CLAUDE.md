@@ -21,8 +21,9 @@ Browser game: explain a GitHub repo out loud for 45 seconds without saying its 5
 ## Working rules
 - Build one stage at a time. After each: test, keep localhost running, give the link and what to try, then stop until the user says "next".
 - On feedback, fix only that and show it again.
-- Once the user approves a stage, commit and push it to the private GitHub repo `ShivanshDubeyONG/ExplainYourRepo`. Before pushing, check every commit's author, committer and message.
-- Keep the repo private. Don't deploy until the user says "deploy".
-- Commits use the repo's local git identity (GitHub noreply email). No Claude attribution, `Co-Authored-By` or "Generated with" lines.
+- Once the user approves a stage, commit and push it to the public GitHub repo `ShivanshDubeyONG/ExplainYourRepo`. Everything pushed is public: no secrets, recordings, personal emails or private paths.
+- Don't deploy until the user says "deploy". Ask before opening localhost to the internet.
+- Commits use the repo's local git identity (GitHub noreply email).
+- Claude must never appear as an author, co-author or contributor in any commit, PR, tag or release. No `Co-Authored-By` or "Generated with" lines. The local hooks `.git/hooks/commit-msg` and `.git/hooks/pre-push` enforce this; never skip them, and check the full history before every push.
 - `recordings/` holds the user's voice. It stays on this PC and out of git.
 - No unnecessary comments, empty files or extra planning files.
