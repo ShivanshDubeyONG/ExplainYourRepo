@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Speech test: computer voices</title>
+  </head>
+  <body>
+    <h1>Speech test: computer voices</h1>
+    <p>Plays 60 clips through the speech engine: 10 sentences with a buzzword and 10 without, in 3 voices.</p>
+    <button id="run">Run the test</button>
+    <a href="/mic-test.html">Test your own voice</a>
+    <p id="status" role="status"></p>
+    <progress id="progress" aria-label="Download" hidden></progress>
+    <div id="results"></div>
+    <script type="module" src="/src/speech-test/clips.ts"></script>
+  </body>
+</html>

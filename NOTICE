@@ -1,0 +1,15 @@
+Explain Your Repo
+Licensed under the Apache License, Version 2.0.
+
+This project includes and uses TinyASR (https://github.com/dkaraush/tinyasr),
+Apache License 2.0. The WebAssembly files in public/tinyasr are unmodified
+copies from commit 82df8aaa266baacd80f54f80459028dd24e55b31. The code in
+src/speech/engine.ts and src/speech/threads.ts is adapted from TinyASR's web demo.
+
+The speech model is downloaded from
+https://huggingface.co/TelegramMessenger/TinyASR (Apache License 2.0). It was
+trained primarily on YODAS v3 (ESPnet, CC BY 3.0),
+https://huggingface.co/datasets/espnet/yodas3.
+
+Voice detection uses Silero VAD (https://github.com/snakers4/silero-vad),
+MIT License, Copyright (c) 2020-present Silero Team.

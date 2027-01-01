@@ -1,0 +1,26 @@
+{
+  "buzzword": [
+    { "id": "b01", "banned": "scalable", "text": "We built this so it can scale to millions of users." },
+    { "id": "b02", "banned": "seamless", "text": "Setup is seamless, and it works with the tools you already use." },
+    { "id": "b03", "banned": "robust", "text": "The parser is robust enough to handle broken files." },
+    { "id": "b04", "banned": "leverage", "text": "By leveraging the file system, we avoid running a database." },
+    { "id": "b05", "banned": "innovative", "text": "It takes an innovative approach to sorting your photos." },
+    { "id": "b06", "banned": "intuitive", "text": "The menu is intuitive, so nobody needs a manual." },
+    { "id": "b07", "banned": "efficient", "text": "It stores old messages more efficiently than before." },
+    { "id": "b08", "banned": "lightweight", "text": "This is a lightweight tool with no extra packages." },
+    { "id": "b09", "banned": "streamline", "text": "The goal is to streamline how teams review code." },
+    { "id": "b10", "banned": "comprehensive", "text": "There is a comprehensive guide in the docs folder." }
+  ],
+  "clean": [
+    { "id": "c01", "text": "The function returns a scalar value for each row." },
+    { "id": "c02", "text": "Two robots move boxes around the warehouse." },
+    { "id": "c03", "text": "You pick a beverage and the app finds a cafe nearby." },
+    { "id": "c04", "text": "It reads your notes and turns them into flash cards." },
+    { "id": "c05", "text": "The script checks every link and prints the broken ones." },
+    { "id": "c06", "text": "Turn on the light and wait for the sensor to blink." },
+    { "id": "c07", "text": "The page seems less busy after the last update." },
+    { "id": "c08", "text": "Each stream has a line limit of eighty characters." },
+    { "id": "c09", "text": "The sails on the boat move when the wind changes." },
+    { "id": "c10", "text": "I wrote this over a weekend to learn how maps work." }
+  ]
+}

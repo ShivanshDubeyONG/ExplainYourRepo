@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Speech test: your voice</title>
+  </head>
+  <body>
+    <h1>Speech test: your voice</h1>
+    <div id="setup">
+      <p>
+        Read 15 sentences aloud, one at a time, at your normal speed. The first visit downloads the speech model (35 MB).
+      </p>
+      <p>Your recordings are saved only in this project's <code>recordings</code> folder on this PC.</p>
+      <button id="start">Start and allow microphone</button>
+    </div>
+    <p id="status" role="status"></p>
+    <progress id="progress" aria-label="Download" hidden></progress>
+    <meter id="level" aria-label="Microphone level" min="0" max="1" value="0" hidden></meter>
+
+    <section id="voice-test" hidden>
+      <h2 id="position"></h2>
+      <p id="sentence" class="sentence"></p>
+      <button id="record">Record</button>
+      <button id="next" hidden>Next sentence</button>
+      <button id="redo" hidden>I misread it, record again</button>
+      <p>What it heard:</p>
+      <p id="heard" class="transcript"></p>
+    </section>
+    <div id="results"></div>
+
+    <section id="free-talk" hidden>
+      <h2>Free talk</h2>
+      <p>Say anything and watch the transcript. The 10 test buzzwords get struck out. This part is not saved.</p>
+      <button id="talk">Start talking</button>
+      <p id="talk-transcript" class="transcript"></p>
+    </section>
+    <script type="module" src="/src/speech-test/mic.ts"></script>
+  </body>
+</html>
